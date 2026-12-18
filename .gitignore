@@ -109,3 +109,6 @@ public/uploads/
 package-lock.json
 yarn.lock
 pnpm-lock.yaml
+
+# Nunca versionar segredos: use server/.env.example como modelo
+!.env.example
