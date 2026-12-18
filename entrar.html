@@ -30,8 +30,6 @@
     <div id="msg"></div>
     <form id="f" novalidate>
       <div class="fld" id="fe"><label for="email">E-mail</label><input id="email" type="email" autocomplete="email"><small></small></div>
-      <div class="fld" id="fp"><label for="pw">Senha</label><input id="pw" type="password" autocomplete="current-password"><small></small></div>
-      <label class="chk"><input type="checkbox" id="show"> Mostrar senha</label>
       <div class="acts"><button class="btn" type="submit">Entrar</button></div>
     </form>
     <p class="alt-link">Ainda não tem conta? <a href="cadastro.html">Cadastre-se</a></p>
@@ -51,14 +49,12 @@ if(MC.me())location.replace('perfil.html');
 const q=new URLSearchParams(location.search);
 if(q.get('cadastro'))$('msg').innerHTML='<div class="alert ok">Conta criada. Entre para continuar.</div>';
 if(q.get('sair'))$('msg').innerHTML='<div class="alert ok">Você saiu da conta.</div>';
-$('show').onchange=e=>$('pw').type=e.target.checked?'text':'password';
 function bad(id,t){const f=$(id);f.classList.toggle('err',!!t);f.querySelector('small').textContent=t||''}
 $('f').onsubmit=async e=>{e.preventDefault();
-  const em=$('email').value.trim(),pw=$('pw').value;let ok=true;
+  const em=$('email').value.trim();
   bad('fe',/^\S+@\S+\.\S+$/.test(em)?'':'Informe um e-mail válido.');
-  bad('fp',pw?'':'Informe a senha.');
-  if(!/^\S+@\S+\.\S+$/.test(em)||!pw)return;
-  const r=await MC.login(em,pw);
+  if(!/^\S+@\S+\.\S+$/.test(em))return;
+  const r=await MC.login(em);
   if(r.error){$('msg').innerHTML='<div class="alert">'+r.error+'</div>';return}
   location.href='perfil.html';
 };

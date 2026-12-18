@@ -17,18 +17,18 @@ const MC={
     const r=await this.api('/register',u);
     if(r&&!r.ok)return {error:r.data.message||'Erro ao cadastrar. Tente novamente.'};
     const rec={...u,id:Date.now(),since:new Date().toISOString(),level:1,coins:100,hours:0};
-    delete rec.confirmPassword;list.push(rec);this.save(list);
+    list.push(rec);this.save(list);
     localStorage.setItem('mc_session',rec.email);return {ok:true};
   },
-  async login(email,password){
-    const r=await this.api('/login',{email,password});
+  async login(email){
+    const r=await this.api('/login',{email});
     if(r&&r.ok&&r.data.user){
       const list=this.users(),u=r.data.user;u.username=u.username||u.name||email.split('@')[0];
       if(!list.some(x=>x.email===u.email)){list.push({level:22,coins:8450,hours:125,avatar:'steve',tags:[],...u});this.save(list)}
       localStorage.setItem('mc_session',u.email);return {ok:true};
     }
-    const u=this.users().find(x=>x.email===email&&x.password===password);
-    if(!u)return {error:'E-mail ou senha inválidos.'};
+    const u=this.users().find(x=>x.email===email);
+    if(!u)return {error:'Nenhuma conta com este e-mail. Cadastre-se primeiro.'};
     localStorage.setItem('mc_session',u.email);return {ok:true};
   },
   logout(){localStorage.removeItem('mc_session')},

@@ -33,10 +33,6 @@
       <div class="step-box" data-s="1">
         <div class="fld" id="n"><label for="name">Nome completo</label><input id="name" autocomplete="name"><small></small></div>
         <div class="fld" id="e"><label for="email">E-mail</label><input id="email" type="email" autocomplete="email"><small></small></div>
-        <div class="row2">
-          <div class="fld" id="p"><label for="pw">Senha</label><input id="pw" type="password" autocomplete="new-password"><small></small></div>
-          <div class="fld" id="c"><label for="pw2">Confirmar senha</label><input id="pw2" type="password" autocomplete="new-password"><small></small></div>
-        </div>
       </div>
       <div class="step-box" data-s="2" hidden>
         <div class="fld"><label>Avatar</label><div class="skins" id="skins"></div></div>
@@ -97,8 +93,6 @@ function valid(){
     let ok=true;
     ok=bad('n',$('name').value.trim().length>=3?'':'Informe seu nome completo.')&&ok;
     ok=bad('e',/^\S+@\S+\.\S+$/.test($('email').value.trim())?'':'Informe um e-mail válido.')&&ok;
-    ok=bad('p',$('pw').value.length>=6?'':'Mínimo de 6 caracteres.')&&ok;
-    ok=bad('c',$('pw').value===$('pw2').value?'':'As senhas não coincidem.')&&ok;
     return ok;
   }
   if(step===2)return bad('u',/^[A-Za-z0-9_]{3,16}$/.test($('user').value.trim())?'':'3 a 16 caracteres: letras, números e _.');
@@ -115,7 +109,7 @@ $('back').onclick=()=>{step--;render()};
 $('f').onsubmit=async e=>{e.preventDefault();
   if(!valid())return;
   if(step<3){step++;render();return}
-  const r=await MC.register({name:$('name').value.trim(),email:$('email').value.trim(),password:$('pw').value,username:$('user').value.trim(),discord:$('disc').value.trim(),country:$('country').value,style:$('style').value,bio:$('bio').value.trim(),avatar:skin,tags:[...tags],notifications:$('notif').checked});
+  const r=await MC.register({name:$('name').value.trim(),email:$('email').value.trim(),username:$('user').value.trim(),discord:$('disc').value.trim(),country:$('country').value,style:$('style').value,bio:$('bio').value.trim(),avatar:skin,tags:[...tags],notifications:$('notif').checked});
   if(r.error){const em=/e-mail/.test(r.error);step=em?1:2;render();$('msg').innerHTML='<div class="alert">'+r.error+'</div>';return}
   location.href='perfil.html?novo=1';
 };

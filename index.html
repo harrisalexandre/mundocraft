@@ -29,7 +29,7 @@
 
 <header class="hero"><div class="wrap">
   <div>
-    <span class="tag">VANILLA · FABRIC 1.16.5</span>
+    <span class="tag">VANILLA · FABRIC 1.16.5</span> <span class="tag live"><i class="dot"></i><span id="hOn">5</span> ONLINE AGORA</span>
     <h1>Seu mundo no <em>Minecraft</em>, com a comunidade brasileira.</h1>
     <p class="lead">Explore, construa e conecte-se com jogadores de todo o Brasil. Servidor online 24 horas, para até 20 jogadores.</p>
     <div class="ip">
@@ -42,15 +42,15 @@
 </div></header>
 
 <section style="padding-top:0"><div class="wrap">
-  <div class="cards">
+  <div class="cards stg">
     <div class="card"><b>1.16.5</b><span>Vanilla com Fabric opcional</span></div>
-    <div class="card"><b>20</b><span>Jogadores simultâneos</span></div>
+    <div class="card"><b data-count="20">20</b><span>Jogadores simultâneos</span></div>
     <div class="card"><b>24/7</b><span>Servidor sempre disponível</span></div>
     <div class="card"><b>BR</b><span>Comunidade brasileira</span></div>
   </div>
 </div></section>
 
-<section id="sobre"><div class="wrap">
+<section id="sobre"><div class="wrap rv">
   <div class="about">
     <img src="images/estruturas-epicas.jpg" alt="Construções da comunidade" loading="lazy">
     <div>
@@ -60,18 +60,18 @@
       <p>Começamos pequenos, mas a comunidade cresceu rápido graças ao ambiente acolhedor e à experiência de jogo de alta qualidade. Hoje mantemos um dos servidores vanilla mais estáveis do Brasil, sempre com foco na experiência original do jogo.</p>
     </div>
   </div>
-  <div class="feat">
+  <div class="feat stg">
     <div class="card"><h3>Vanilla de verdade</h3><p>Minecraft puro com Fabric 1.16.5, sem modificações que alterem o gameplay.</p></div>
     <div class="card"><h3>Alta performance</h3><p>Hardware dedicado e configurações otimizadas para baixa latência e jogo fluido.</p></div>
     <div class="card"><h3>Comunidade segura</h3><p>Proteção anti-griefing e moderação ativa para um ambiente bom para todos.</p></div>
   </div>
 </div></section>
 
-<section id="conectar"><div class="wrap">
+<section id="conectar"><div class="wrap rv">
   <p class="eyebrow">COMO CONECTAR</p>
   <h2>Entre em quatro passos.</h2>
   <p class="sub">Siga estes passos simples para se juntar à comunidade e começar sua aventura.</p>
-  <div class="steps">
+  <div class="steps stg">
     <div class="step"><p><strong>Abra o Minecraft</strong> na versão 1.16.5 e vá em "Multijogador" no menu principal.</p></div>
     <div class="step"><p>Clique em <strong>"Adicionar Servidor"</strong> e cole nosso IP no campo de endereço.</p></div>
     <div class="step"><p>IP do servidor:<br><code class="mono" style="color:var(--green);font-size:13px;word-break:break-all">NossoMundoNoMinecraf.aternos.me</code></p></div>
@@ -85,7 +85,7 @@
   </div>
 </div></section>
 
-<section id="galeria"><div class="wrap">
+<section id="galeria"><div class="wrap rv">
   <p class="eyebrow">GALERIA DE SCREENSHOTS</p>
   <h2>Aventuras de todos os dias.</h2>
   <p class="sub">Confira as aventuras incríveis que acontecem todos os dias em nosso servidor.</p>
@@ -93,26 +93,26 @@
   <div class="gal2" id="gal"></div>
 </div></section>
 
-<section id="estatisticas"><div class="wrap">
-  <p class="eyebrow">ESTATÍSTICAS DO SERVIDOR</p>
+<section id="estatisticas"><div class="wrap rv">
+  <p class="eyebrow">ESTATÍSTICAS DO SERVIDOR · <span class="liv"><i class="dot"></i>AO VIVO</span> <span id="upd" style="color:var(--dim)"></span></p>
   <h2>Quem está online agora.</h2>
   <p class="sub">Acompanhe o desempenho do servidor e veja quem está online na comunidade. Dados de exemplo.</p>
-  <div class="bars">
-    <div class="card"><div class="k"><span>Jogadores Online</span><b>5/20</b></div><div class="bar"><i style="width:25%"></i></div></div>
-    <div class="card"><div class="k"><span>Tempo de Atividade</span><b>99.9%</b></div><div class="bar p"><i style="width:99.9%"></i></div></div>
-    <div class="card"><div class="k"><span>Ping Médio</span><b>23ms</b></div><div class="bar c"><i style="width:85%"></i></div></div>
-    <div class="card"><div class="k"><span>TPS</span><b>19.8</b></div><div class="bar m"><i style="width:99%"></i></div></div>
+  <div class="bars stg">
+    <div class="card"><div class="k"><span>Jogadores Online</span><b id="sPl">5/20</b></div><div class="bar"><i id="bPl" style="width:25%"></i></div></div>
+    <div class="card"><div class="k"><span>Tempo de Atividade</span><b id="sUp">99.9%</b></div><div class="bar p"><i id="bUp" style="width:99.9%"></i></div></div>
+    <div class="card"><div class="k"><span>Ping Médio</span><b id="sPg">23ms</b></div><div class="bar c"><i id="bPg" style="width:85%"></i></div></div>
+    <div class="card"><div class="k"><span>TPS</span><b id="sTp">19.8</b></div><div class="bar m"><i id="bTp" style="width:99%"></i></div></div>
   </div>
-  <div class="res">
-    <div class="card"><div class="k"><span>Uso de CPU</span><b>45%</b></div><div class="bar"><i style="width:45%"></i></div></div>
-    <div class="card"><div class="k"><span>Uso de Memória</span><b>65%</b></div><div class="bar p"><i style="width:65%"></i></div></div>
-    <div class="card"><div class="k"><span>Espaço em Disco</span><b>78%</b></div><div class="bar c"><i style="width:78%"></i></div></div>
+  <div class="res stg">
+    <div class="card"><div class="k"><span>Uso de CPU</span><b id="sCp">45%</b></div><div class="bar"><i id="bCp" style="width:45%"></i></div></div>
+    <div class="card"><div class="k"><span>Uso de Memória</span><b id="sMe">65%</b></div><div class="bar p"><i id="bMe" style="width:65%"></i></div></div>
+    <div class="card"><div class="k"><span>Espaço em Disco</span><b id="sDk">78%</b></div><div class="bar c"><i id="bDk" style="width:78%"></i></div></div>
   </div>
   <div class="card"><h3 class="pix" style="font-size:16px;margin-bottom:8px">Jogadores recentes</h3>
     <ul class="pl" id="pl"></ul></div>
 </div></section>
 
-<section id="servidor"><div class="wrap">
+<section id="servidor"><div class="wrap rv">
   <div class="cta">
     <p class="eyebrow">VENHA JOGAR</p>
     <h2>Faça parte da nossa história.</h2>
@@ -147,6 +147,27 @@ function draw(c){
 F.onclick=e=>{const b=e.target.closest('.fb');if(b)draw(b.dataset.c)};draw('Todos');
 const P=[['harrisalexandre',1,'Agora'],['rafaPF',1,'Agora'],['Miner_Pro',0,'3 horas atrás'],['Redstone_Wizard',0,'2 horas atrás'],['Castle_Architect',0,'5 horas atrás']];
 document.getElementById('pl').innerHTML=P.map(p=>`<li><span class="n"><span class="av">${p[0][0].toUpperCase()}</span>${p[0]}</span><span><span class="st${p[1]?' on':''}">${p[1]?'ONLINE':'OFFLINE'}</span><small>${p[2]}</small></span></li>`).join('');
+
+/* animações e dados ao vivo (exemplo) */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv,.stg').forEach(el=>io.observe(el));
+document.querySelectorAll('.stg').forEach(g=>[...g.children].forEach((c,i)=>c.style.setProperty('--i',i)));
+const $=id=>document.getElementById(id);
+const rnd=(a,b)=>a+Math.random()*(b-a);
+let pl=5,ping=23,tps=19.8,cpu=45,mem=65,last=Date.now();
+const walk=(v,min,max,st)=>Math.min(max,Math.max(min,v+rnd(-st,st)));
+function set(id,bid,txt,pct){$(id).textContent=txt;$(bid).style.width=pct+'%'}
+function tick(){
+  pl=Math.round(walk(pl,3,9,1.2));ping=Math.round(walk(ping,19,29,2.5));tps=walk(tps,19.4,20,.25);cpu=Math.round(walk(cpu,38,56,3));mem=Math.round(walk(mem,61,70,1.5));
+  set('sPl','bPl',pl+'/20',pl/20*100);set('sPg','bPg',ping+'ms',Math.max(10,100-ping*0.65));set('sTp','bTp',tps.toFixed(1),tps/20*100);
+  set('sCp','bCp',cpu+'%',cpu);set('sMe','bMe',mem+'%',mem);
+  $('hOn').textContent=pl;last=Date.now();
+  document.querySelectorAll('#pl .st').forEach(()=>{});
+}
+setInterval(tick,2600);
+setInterval(()=>{$('upd').textContent='· atualizado há '+Math.round((Date.now()-last)/1000)+'s'},1000);
+/* contagem nos números do topo */
+document.querySelectorAll('[data-count]').forEach(el=>{const n=+el.dataset.count;let k=0;const t=setInterval(()=>{k++;el.textContent=Math.round(n*k/20);if(k>=20)clearInterval(t)},40)});
 </script>
 <script src="site.js"></script>
 </body>
