@@ -92,6 +92,40 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
  .gal figure,.gal figure.big,.gal figure.w3{grid-column:span 2}
 }
 @media(max-width:520px){.cards,.steps{grid-template-columns:1fr}.hero{padding-top:40px}}
+
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
+.fb{font-family:'Silkscreen',monospace;font-size:13px;padding:9px 14px;background:transparent;color:var(--dim);border:2px solid var(--line);cursor:pointer}
+.fb.on,.fb:hover{color:#052b13;background:var(--green);border-color:var(--green)}
+.gal2{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.gc{background:var(--panel);border:2px solid var(--line);box-shadow:4px 4px 0 #0c0719;overflow:hidden}
+.gc .im{aspect-ratio:16/10;overflow:hidden;background:#000}
+.gc img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.gc:hover img{transform:scale(1.05)}
+.gc .tx{padding:16px}
+.gc .cat{font-family:'Silkscreen',monospace;font-size:11px;color:var(--purple)}
+.gc h3{font-family:'Silkscreen',monospace;font-size:16px;margin:6px 0}
+.gc p{color:var(--dim);font-size:14px}
+.bars{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:16px}
+.bar{height:10px;background:#0c0719;border:2px solid var(--line);margin-top:10px}
+.bar i{display:block;height:100%;background:var(--green)}
+.bar.p i{background:var(--purple)}.bar.c i{background:var(--cyan)}.bar.m i{background:var(--magenta)}
+.card .k{display:flex;justify-content:space-between;color:var(--dim);font-size:14px}
+.card .k b{font-family:'Silkscreen',monospace;font-size:22px;color:var(--text);margin:0}
+.res{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:16px}
+.pl{list-style:none}
+.pl li{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.pl li:last-child{border:0}
+.pl .n{display:flex;gap:12px;align-items:center}
+.pl .av{width:30px;height:30px;background:var(--purple);display:grid;place-items:center;font-family:'Silkscreen',monospace;font-size:13px}
+.st{font-family:'Silkscreen',monospace;font-size:11px;padding:3px 8px;border:2px solid var(--line);color:var(--dim)}
+.st.on{color:var(--green);border-color:var(--green)}
+.pl small{color:var(--dim);margin-left:10px}
+.login{max-width:420px;margin:0 auto}
+.login input{width:100%;background:var(--void);border:2px solid var(--line);color:var(--text);padding:12px 14px;margin-bottom:12px;font:inherit}
+.login input:focus{outline:0;border-color:var(--green)}
+#lmsg{color:var(--magenta);font-size:14px;margin-top:10px;min-height:20px}
+@media(max-width:900px){.gal2,.bars,.res{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.gal2,.bars,.res{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -101,6 +135,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <li><a href="#sobre">Sobre</a></li>
     <li><a href="#conectar">Como conectar</a></li>
     <li><a href="#galeria">Galeria</a></li>
+    <li><a href="#estatisticas">Estatísticas</a></li>
+    <li><a href="#login">Login</a></li>
     <li><a href="#servidor">Servidor</a></li>
   </ul>
 </div></nav>
@@ -164,16 +200,58 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 </div></section>
 
 <section id="galeria"><div class="wrap">
-  <p class="eyebrow">GALERIA</p>
+  <p class="eyebrow">GALERIA DE SCREENSHOTS</p>
   <h2>Aventuras de todos os dias.</h2>
-  <p class="sub">Algumas cenas do que acontece no servidor. Venha criar as suas.</p>
-  <div class="gal">
-    <figure class="big"><img src="images/descanso.jpg" alt="Jogadores descansando sob uma árvore" loading="lazy"><figcaption>Descanso depois da aventura</figcaption></figure>
-    <figure><img src="images/acampamento-caverna.jpg" alt="Base subterrânea" loading="lazy"><figcaption>Base subterrânea com decoração rústica</figcaption></figure>
-    <figure class="w3"><img src="images/templo-end.jpg" alt="Jogadores no templo" loading="lazy"><figcaption>Exploração em dupla</figcaption></figure>
-    <figure class="w3"><img src="images/bau-encantado.jpg" alt="Jogadora com espada de diamante" loading="lazy"><figcaption>Preparando o próximo encantamento</figcaption></figure>
-    <figure><img src="images/oceano.jpg" alt="Exploração do oceano" loading="lazy"><figcaption>Maravilhas aquáticas</figcaption></figure>
-    <figure class="big"><img src="images/estruturas-epicas.jpg" alt="Estruturas épicas" loading="lazy"><figcaption>Construções da comunidade</figcaption></figure>
+  <p class="sub">Confira as aventuras incríveis que acontecem todos os dias em nosso servidor.</p>
+  <div class="filters" id="filters"></div>
+  <div class="gal2" id="gal"></div>
+</div></section>
+
+<section id="estatisticas"><div class="wrap">
+  <p class="eyebrow">ESTATÍSTICAS DO SERVIDOR</p>
+  <h2>Quem está online agora.</h2>
+  <p class="sub">Acompanhe o desempenho do servidor e veja quem está online na comunidade. Dados de exemplo.</p>
+  <div class="bars">
+    <div class="card"><div class="k"><span>Jogadores Online</span><b>5/20</b></div><div class="bar"><i style="width:25%"></i></div></div>
+    <div class="card"><div class="k"><span>Tempo de Atividade</span><b>99.9%</b></div><div class="bar p"><i style="width:99.9%"></i></div></div>
+    <div class="card"><div class="k"><span>Ping Médio</span><b>23ms</b></div><div class="bar c"><i style="width:85%"></i></div></div>
+    <div class="card"><div class="k"><span>TPS</span><b>19.8</b></div><div class="bar m"><i style="width:99%"></i></div></div>
+  </div>
+  <div class="res">
+    <div class="card"><div class="k"><span>Uso de CPU</span><b>45%</b></div><div class="bar"><i style="width:45%"></i></div></div>
+    <div class="card"><div class="k"><span>Uso de Memória</span><b>65%</b></div><div class="bar p"><i style="width:65%"></i></div></div>
+    <div class="card"><div class="k"><span>Espaço em Disco</span><b>78%</b></div><div class="bar c"><i style="width:78%"></i></div></div>
+  </div>
+  <div class="card"><h3 class="pix" style="font-size:16px;margin-bottom:8px">Jogadores recentes</h3>
+    <ul class="pl" id="pl"></ul></div>
+</div></section>
+
+<section id="login"><div class="wrap">
+  <div class="card login" id="lbox">
+    <p class="eyebrow">ÁREA DO JOGADOR</p>
+    <h2 style="font-size:24px">Login</h2>
+    <form id="lform">
+      <input name="email" type="email" placeholder="E-mail" required>
+      <input name="password" type="password" placeholder="Senha" required>
+      <button class="btn" type="submit" style="width:100%;justify-content:center">Entrar</button>
+      <div id="lmsg"></div>
+    </form>
+  </div>
+  <div id="dash" hidden>
+    <p class="eyebrow">DASHBOARD DO JOGADOR</p>
+    <h2>Bem-vindo de volta.</h2>
+    <p class="sub">Uma visão geral da sua atividade e status. Dados de exemplo.</p>
+    <div class="res">
+      <div class="card"><b>22</b><span>Nível</span></div>
+      <div class="card"><b>8.450</b><span>Moedas</span></div>
+      <div class="card"><b>125h</b><span>Tempo de jogo</span></div>
+    </div>
+    <div class="res">
+      <div class="card"><h3 class="pix" style="font-size:15px;margin-bottom:8px">Estatísticas</h3><p>Eliminações: <b style="font-size:inherit;display:inline;color:var(--text)">340</b></p><p>Mortes: 95</p><p>Conquistas: 75%</p></div>
+      <div class="card"><h3 class="pix" style="font-size:15px;margin-bottom:8px">Minhas guildas</h3><p>Exploradores · Membro</p></div>
+      <div class="card"><h3 class="pix" style="font-size:15px;margin-bottom:8px">Atividade recente</h3><p>Você encontrou 12 Diamantes</p></div>
+    </div>
+    <button class="btn alt" id="out" type="button">Sair</button>
   </div>
 </div></section>
 
@@ -196,6 +274,30 @@ function copiar(){
   else prompt('Copie o IP:',ip);
 }
 document.getElementById('copy').onclick=copiar;document.getElementById('copy2').onclick=copiar;
+
+const G=[
+ ['oceano.jpg','Explorando o Oceano','Jogadores descobrindo as maravilhas aquáticas com golfinho','Exploração'],
+ ['acampamento-caverna.jpg','Acampamento na Caverna','Base subterrânea aconchegante com decoração rústica','Construção'],
+ ['descanso.jpg','Aventura ao Ar Livre','Explorando o mundo com equipamentos diamante','Aventura'],
+ ['templo-end.jpg','Mineração Cooperativa','Jogadores trabalhando juntos na mineração','Cooperação'],
+ ['estruturas-epicas.jpg','Estruturas Épicas','Construções impressionantes da nossa comunidade','Construção']];
+const cats=['Todos','Exploração','Construção','Aventura','Cooperação'];
+const F=document.getElementById('filters'),GL=document.getElementById('gal');
+function draw(c){
+  F.innerHTML=cats.map(x=>`<button type="button" class="fb${x===c?' on':''}" data-c="${x}">${x}</button>`).join('');
+  GL.innerHTML=G.filter(g=>c==='Todos'||g[3]===c).map(g=>`<article class="gc"><div class="im"><img src="images/${g[0]}" alt="${g[1]}" loading="lazy"></div><div class="tx"><span class="cat">${g[3].toUpperCase()}</span><h3>${g[1]}</h3><p>${g[2]}</p></div></article>`).join('');
+}
+F.onclick=e=>{const b=e.target.closest('.fb');if(b)draw(b.dataset.c)};draw('Todos');
+const P=[['harrisalexandre',1,'Agora'],['rafaPF',1,'Agora'],['Miner_Pro',0,'3 horas atrás'],['Redstone_Wizard',0,'2 horas atrás'],['Castle_Architect',0,'5 horas atrás']];
+document.getElementById('pl').innerHTML=P.map(p=>`<li><span class="n"><span class="av">${p[0][0].toUpperCase()}</span>${p[0]}</span><span><span class="st${p[1]?' on':''}">${p[1]?'ONLINE':'OFFLINE'}</span><small>${p[2]}</small></span></li>`).join('');
+const lb=document.getElementById('lbox'),dash=document.getElementById('dash'),msg=document.getElementById('lmsg');
+function show(u){lb.hidden=!!u;dash.hidden=!u}
+show(localStorage.getItem('mc_user'));
+document.getElementById('lform').onsubmit=async e=>{e.preventDefault();msg.textContent='';
+  try{const r=await fetch('http://localhost:5000/api/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(e.target)))});
+    if(!r.ok)throw 0;const d=await r.json();localStorage.setItem('mc_user',JSON.stringify(d.user||{}));show(true)}
+  catch{msg.textContent='Usuário ou senha inválidos, ou servidor de login indisponível.'}};
+document.getElementById('out').onclick=()=>{localStorage.removeItem('mc_user');show(false)};
 </script>
 </body>
 </html>
