@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Perfil · Mundocraft</title>
+<link rel="icon" href="images/ico.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Silkscreen:wght@400;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="index.html"><img src="images/ico.png" alt="">MUNDOCRAFT</a>
+  <ul>
+    <li><a href="index.html#sobre">Sobre</a></li>
+    <li><a href="index.html#conectar">Como conectar</a></li>
+    <li><a href="index.html#galeria">Galeria</a></li>
+    <li><a href="index.html#estatisticas">Estatísticas</a></li>
+    <li id="authslot"></li>
+  </ul>
+</div></nav>
+<main class="page"><div class="wrap">
+<div id="gate" hidden class="panel" style="max-width:480px;margin:0 auto;text-align:center">
+  <h1 class="pix" style="font-size:22px">Você precisa estar logado</h1>
+  <p class="sub" style="margin:10px auto 20px">Entre na sua conta para ver o perfil.</p>
+  <a class="btn" href="entrar.html">Ir para login</a>
+</div>
+<div class="me" id="me" hidden>
+  <aside class="side">
+    <div class="av"><img id="sa" alt=""></div>
+    <h3 id="sn"></h3><div class="u" id="su"></div>
+    <button class="on" data-t="dash">Dashboard</button>
+    <button data-t="stats">Estatísticas</button>
+    <button data-t="events">Eventos</button>
+    <button data-t="guilds">Guildas</button>
+    <button data-t="conf">Configurações</button>
+    <button id="out" style="color:var(--magenta)">Sair</button>
+  </aside>
+  <section>
+    <div id="msg"></div>
+    <div class="tab" id="t-dash">
+      <h1 class="pix" style="font-size:28px;margin-bottom:6px">Dashboard do jogador</h1>
+      <p class="sub">Bem-vindo de volta! Uma visão geral da sua atividade e status.</p>
+      <div class="res">
+        <div class="card"><b id="lv">22</b><span>Nível</span></div>
+        <div class="card"><b id="co">8.450</b><span>Moedas</span></div>
+        <div class="card"><b id="ho">125h</b><span>Tempo de jogo</span></div>
+      </div>
+      <div class="res">
+        <div class="card"><h3 class="pix" style="font-size:15px;margin-bottom:8px">Estatísticas</h3><p>Eliminações: 340</p><p>Mortes: 95</p><p>Conquistas: 75%</p></div>
+        <div class="card"><h3 class="pix" style="font-size:15px;margin-bottom:8px">Minhas guildas</h3><p id="gl"></p></div>
+        <div class="card"><h3 class="pix" style="font-size:15px;margin-bottom:8px">Atividade recente</h3><p>Você encontrou 12 Diamantes</p></div>
+      </div>
+      <div class="card det"><h3 class="pix" style="font-size:15px;margin-bottom:10px">Detalhes do jogador</h3><div id="det"></div></div>
+    </div>
+    <div class="tab" id="t-stats" hidden>
+      <h1 class="pix" style="font-size:28px;margin-bottom:18px">Estatísticas</h1>
+      <div class="bars" style="grid-template-columns:repeat(2,1fr)">
+        <div class="card"><div class="k"><span>Eliminações</span><b>340</b></div><div class="bar"><i style="width:68%"></i></div></div>
+        <div class="card"><div class="k"><span>Mortes</span><b>95</b></div><div class="bar m"><i style="width:19%"></i></div></div>
+        <div class="card"><div class="k"><span>Conquistas</span><b>75%</b></div><div class="bar p"><i style="width:75%"></i></div></div>
+        <div class="card"><div class="k"><span>Blocos minerados</span><b>12.840</b></div><div class="bar c"><i style="width:55%"></i></div></div>
+      </div>
+    </div>
+    <div class="tab" id="t-events" hidden>
+      <h1 class="pix" style="font-size:28px;margin-bottom:18px">Eventos</h1>
+      <div class="card"><ul class="list" id="ev"></ul></div>
+    </div>
+    <div class="tab" id="t-guilds" hidden>
+      <h1 class="pix" style="font-size:28px;margin-bottom:18px">Guildas</h1>
+      <div class="card"><ul class="list" id="gd"></ul></div>
+    </div>
+    <div class="tab" id="t-conf" hidden>
+      <h1 class="pix" style="font-size:28px;margin-bottom:18px">Configurações</h1>
+      <div class="panel">
+        <form id="cf" novalidate>
+          <div class="row2"><div class="fld"><label for="cn">Nome</label><input id="cn"></div><div class="fld"><label for="cd">Discord</label><input id="cd"></div></div>
+          <div class="row2"><div class="fld"><label for="cc">País</label><select id="cc"><option>Brasil</option><option>Portugal</option><option>Argentina</option><option>Outro</option></select></div>
+          <div class="fld"><label for="cs">Estilo de jogo</label><select id="cs"><option>Construtor</option><option>Explorador</option><option>Minerador</option><option>Aventureiro</option><option>Redstone</option></select></div></div>
+          <div class="fld"><label for="cb">Bio</label><textarea id="cb" maxlength="160"></textarea></div>
+          <div class="fld"><label>Avatar</label><div class="skins" id="ck"></div></div>
+          <label class="chk"><input type="checkbox" id="cnf"> Receber notificações de eventos</label>
+          <div class="acts"><button class="btn" type="submit">Salvar alterações</button></div>
+        </form>
+      </div>
+      <div class="panel" style="margin-top:20px;border-color:var(--magenta)">
+        <h3 class="pix" style="font-size:15px;margin-bottom:8px">Zona de perigo</h3>
+        <p class="sub" style="margin-bottom:14px">Excluir a conta apaga seu perfil deste navegador.</p>
+        <button class="btn danger sm" id="del" type="button">Excluir conta</button>
+        <span id="delc" hidden> <span style="color:var(--dim);font-size:14px">Tem certeza?</span> <button class="btn danger sm" id="yes" type="button">Sim, excluir</button> <button class="btn alt sm" id="no" type="button">Cancelar</button></span>
+      </div>
+    </div>
+  </section>
+</div>
+</div></main>
+<footer><div class="wrap"><span>Mundocraft · Minecraft vanilla 1.16.5</span><span>Dados de exemplo. Minecraft é marca da Mojang.</span></div></footer>
+<script src="site.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const u=MC.me();
+if(!u){$('gate').hidden=false}else{
+  $('me').hidden=false;
+  const SK=['steve','alex','joe','john','ryan'];
+  const EV=[['Construção em grupo','Sábado, 20h','Aberto'],['Caça ao tesouro','Domingo, 16h','Aberto'],['Torneio PvP','Em 2 semanas','Inscrições em breve'],['Maratona de mineração','Sexta, 21h','Aberto']];
+  const GD=[['Exploradores','Membro','12 membros'],['Construtores BR','Convidado','28 membros'],['Redstone Lab','Não participa','9 membros']];
+  function fill(u){
+    $('sa').src=MC.skin(u.avatar);$('sn').textContent=u.name||u.username;$('su').textContent='@'+u.username;
+    $('lv').textContent=u.level??22;$('co').textContent=(u.coins??8450).toLocaleString('pt-BR');$('ho').textContent=(u.hours??125)+'h';
+    $('gl').textContent=(u.guild)||'Exploradores · Membro';
+    const d=(k,v)=>`<p><strong>${k}:</strong> ${MC.esc(v||'Não informado')}</p>`;
+    $('det').innerHTML=d('Nome',u.name)+d('E-mail',u.email)+d('Discord',u.discord)+d('País',u.country)+d('Estilo de jogo',u.style)+d('Bio',u.bio)+d('Tags',(u.tags||[]).join(', '));
+  }
+  fill(u);
+  const joined=new Set(JSON.parse(localStorage.getItem('mc_ev_'+u.email)||'[]'));
+  function evs(){$('ev').innerHTML=EV.map((e,i)=>`<li><span><strong>${e[0]}</strong><br><small>${e[1]} · ${e[2]}</small></span><button class="btn sm ${joined.has(i)?'alt':''}" data-i="${i}">${joined.has(i)?'Inscrito':'Participar'}</button></li>`).join('')}
+  $('ev').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;joined.has(i)?joined.delete(i):joined.add(i);localStorage.setItem('mc_ev_'+u.email,JSON.stringify([...joined]));evs()};evs();
+  const mine=new Set(JSON.parse(localStorage.getItem('mc_gd_'+u.email)||'[0]'));
+  function gds(){$('gd').innerHTML=GD.map((g,i)=>`<li><span><strong>${g[0]}</strong><br><small>${g[2]}</small></span><button class="btn sm ${mine.has(i)?'alt':''}" data-i="${i}">${mine.has(i)?'Sair':'Entrar'}</button></li>`).join('')}
+  $('gd').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;mine.has(i)?mine.delete(i):mine.add(i);localStorage.setItem('mc_gd_'+u.email,JSON.stringify([...mine]));
+    const names=[...mine].map(k=>GD[k][0]);MC.update({guild:names.length?names.join(', '):'Nenhuma guilda'});gds();fill(MC.me())};gds();
+  document.querySelectorAll('.side button[data-t]').forEach(b=>b.onclick=()=>{
+    document.querySelectorAll('.side button[data-t]').forEach(x=>x.classList.toggle('on',x===b));
+    document.querySelectorAll('.tab').forEach(t=>t.hidden=t.id!=='t-'+b.dataset.t);$('msg').innerHTML=''});
+  $('cn').value=u.name||'';$('cd').value=u.discord||'';$('cc').value=u.country||'Brasil';$('cs').value=u.style||'Construtor';$('cb').value=u.bio||'';$('cnf').checked=!!u.notifications;
+  let sk=u.avatar||'steve';
+  $('ck').innerHTML=SK.map(s=>`<button type="button" data-s="${s}" class="${s===sk?'on':''}"><img src="images/model/${s}.png" alt="${s}"></button>`).join('');
+  $('ck').onclick=e=>{const b=e.target.closest('button');if(!b)return;sk=b.dataset.s;[...$('ck').children].forEach(x=>x.classList.toggle('on',x===b))};
+  $('cf').onsubmit=e=>{e.preventDefault();
+    MC.update({name:$('cn').value.trim()||u.name,discord:$('cd').value.trim(),country:$('cc').value,style:$('cs').value,bio:$('cb').value.trim(),avatar:sk,notifications:$('cnf').checked});
+    fill(MC.me());$('msg').innerHTML='<div class="alert ok">Alterações salvas.</div>';window.scrollTo(0,0)};
+  $('out').onclick=()=>{MC.logout();location.href='entrar.html?sair=1'};
+  $('del').onclick=()=>{$('del').hidden=true;$('delc').hidden=false};
+  $('no').onclick=()=>{$('del').hidden=false;$('delc').hidden=true};
+  $('yes').onclick=()=>{MC.remove();location.href='entrar.html?sair=1'};
+  if(new URLSearchParams(location.search).get('novo'))$('msg').innerHTML='<div class="alert ok">Conta criada! Bem-vindo ao Mundocraft.</div>';
+}
+</script>
+</body></html>

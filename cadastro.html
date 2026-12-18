@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cadastro · Mundocraft</title>
+<link rel="icon" href="images/ico.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Silkscreen:wght@400;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="index.html"><img src="images/ico.png" alt="">MUNDOCRAFT</a>
+  <ul>
+    <li><a href="index.html#sobre">Sobre</a></li>
+    <li><a href="index.html#conectar">Como conectar</a></li>
+    <li><a href="index.html#galeria">Galeria</a></li>
+    <li><a href="index.html#estatisticas">Estatísticas</a></li>
+    <li id="authslot"></li>
+  </ul>
+</div></nav>
+<main class="page"><div class="wrap">
+<div class="auth">
+  <div class="panel">
+    <p class="eyebrow">NOVA CONTA</p>
+    <h1 class="pix">Cadastro</h1>
+    <p class="sub">Crie seu perfil em três etapas.</p>
+    <div class="stepper" id="stp"><span>1 · DADOS</span><span>2 · PERFIL</span><span>3 · FINAL</span></div>
+    <div id="msg"></div>
+    <form id="f" novalidate>
+      <div class="step-box" data-s="1">
+        <div class="fld" id="n"><label for="name">Nome completo</label><input id="name" autocomplete="name"><small></small></div>
+        <div class="fld" id="e"><label for="email">E-mail</label><input id="email" type="email" autocomplete="email"><small></small></div>
+        <div class="row2">
+          <div class="fld" id="p"><label for="pw">Senha</label><input id="pw" type="password" autocomplete="new-password"><small></small></div>
+          <div class="fld" id="c"><label for="pw2">Confirmar senha</label><input id="pw2" type="password" autocomplete="new-password"><small></small></div>
+        </div>
+      </div>
+      <div class="step-box" data-s="2" hidden>
+        <div class="fld"><label>Avatar</label><div class="skins" id="skins"></div></div>
+        <div class="row2">
+          <div class="fld" id="u"><label for="user">Nome de usuário</label><input id="user" autocomplete="username"><small></small></div>
+          <div class="fld"><label for="disc">Discord ID (opcional)</label><input id="disc"></div>
+        </div>
+        <div class="row2">
+          <div class="fld"><label for="country">País</label><select id="country"><option>Brasil</option><option>Portugal</option><option>Argentina</option><option>Outro</option></select></div>
+          <div class="fld"><label for="style">Estilo de jogo</label><select id="style"><option>Construtor</option><option>Explorador</option><option>Minerador</option><option>Aventureiro</option><option>Redstone</option></select></div>
+        </div>
+        <div class="fld"><label for="bio">Bio</label><textarea id="bio" maxlength="160" placeholder="Fale um pouco sobre você"></textarea></div>
+      </div>
+      <div class="step-box" data-s="3" hidden>
+        <div class="fld"><label>Tags de interesse</label><div class="filters" id="tg" style="margin:0"></div></div>
+        <label class="chk"><input type="checkbox" id="notif" checked> Receber notificações de eventos</label>
+        <label class="chk" id="tm"><input type="checkbox" id="terms"> Aceito os termos de uso e as regras do servidor</label>
+        <small id="tmerr" style="color:var(--magenta);display:block;margin-bottom:10px"></small>
+      </div>
+      <div class="acts"><button type="button" class="btn alt" id="back">Voltar</button><button type="submit" class="btn" id="next">Próximo</button></div>
+    </form>
+    <p class="alt-link">Já tem conta? <a href="entrar.html">Entrar</a></p>
+  </div>
+  <div class="panel prev">
+    <p class="eyebrow">PREVIEW DO PERFIL</p>
+    <div class="av"><img id="pa" alt="" src="images/model/steve.png"></div>
+    <h3 id="pn">Seu nome</h3>
+    <div class="u" id="pu">@usuario</div>
+    <p id="pb">Sua bio aparecerá aqui</p>
+    <p id="pm" style="font-size:13px"></p>
+    <div class="tags" id="pt"></div>
+  </div>
+</div>
+</div></main>
+<footer><div class="wrap"><span>Mundocraft · Minecraft vanilla 1.16.5</span><span>Dados de exemplo. Minecraft é marca da Mojang.</span></div></footer>
+<script src="site.js"></script>
+<script>
+if(MC.me())location.replace('perfil.html');
+const $=id=>document.getElementById(id);
+const SK=['steve','alex','joe','john','ryan'],TAGS=['PvP','Construção','Redstone','Exploração','Farm','Eventos'];
+let step=1,skin='steve',tags=new Set();
+$('skins').innerHTML=SK.map(s=>`<button type="button" data-s="${s}" class="${s==='steve'?'on':''}" title="${s}"><img src="images/model/${s}.png" alt="${s}"></button>`).join('');
+$('tg').innerHTML=TAGS.map(t=>`<button type="button" class="fb" data-t="${t}">${t}</button>`).join('');
+$('skins').onclick=e=>{const b=e.target.closest('button');if(!b)return;skin=b.dataset.s;[...$('skins').children].forEach(x=>x.classList.toggle('on',x===b));prev()};
+$('tg').onclick=e=>{const b=e.target.closest('button');if(!b)return;const t=b.dataset.t;tags.has(t)?tags.delete(t):tags.add(t);b.classList.toggle('on');prev()};
+function prev(){
+  $('pa').src='images/model/'+skin+'.png';
+  $('pn').textContent=$('name').value||'Seu nome';
+  $('pu').textContent='@'+($('user').value||'usuario');
+  $('pb').textContent=$('bio').value||'Sua bio aparecerá aqui';
+  $('pm').textContent=$('country').value+' · '+$('style').value;
+  $('pt').innerHTML=[...tags].map(t=>'<span>'+t+'</span>').join('');
+}
+['name','user','bio','country','style'].forEach(i=>$(i).addEventListener('input',prev));prev();
+function bad(id,t){const f=$(id);f.classList.toggle('err',!!t);f.querySelector('small').textContent=t||'';return !t}
+function valid(){
+  if(step===1){
+    let ok=true;
+    ok=bad('n',$('name').value.trim().length>=3?'':'Informe seu nome completo.')&&ok;
+    ok=bad('e',/^\S+@\S+\.\S+$/.test($('email').value.trim())?'':'Informe um e-mail válido.')&&ok;
+    ok=bad('p',$('pw').value.length>=6?'':'Mínimo de 6 caracteres.')&&ok;
+    ok=bad('c',$('pw').value===$('pw2').value?'':'As senhas não coincidem.')&&ok;
+    return ok;
+  }
+  if(step===2)return bad('u',/^[A-Za-z0-9_]{3,16}$/.test($('user').value.trim())?'':'3 a 16 caracteres: letras, números e _.');
+  if(!$('terms').checked){$('tmerr').textContent='Você precisa aceitar os termos de uso.';return false}
+  $('tmerr').textContent='';return true;
+}
+function render(){
+  document.querySelectorAll('.step-box').forEach(b=>b.hidden=+b.dataset.s!==step);
+  [...$('stp').children].forEach((s,i)=>{s.className=i+1===step?'on':i+1<step?'ok':''});
+  $('back').style.visibility=step===1?'hidden':'visible';
+  $('next').textContent=step===3?'Finalizar':'Próximo';
+}
+$('back').onclick=()=>{step--;render()};
+$('f').onsubmit=async e=>{e.preventDefault();
+  if(!valid())return;
+  if(step<3){step++;render();return}
+  const r=await MC.register({name:$('name').value.trim(),email:$('email').value.trim(),password:$('pw').value,username:$('user').value.trim(),discord:$('disc').value.trim(),country:$('country').value,style:$('style').value,bio:$('bio').value.trim(),avatar:skin,tags:[...tags],notifications:$('notif').checked});
+  if(r.error){const em=/e-mail/.test(r.error);step=em?1:2;render();$('msg').innerHTML='<div class="alert">'+r.error+'</div>';return}
+  location.href='perfil.html?novo=1';
+};
+render();
+</script>
+</body></html>

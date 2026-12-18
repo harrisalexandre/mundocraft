@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entrar · Mundocraft</title>
+<link rel="icon" href="images/ico.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Silkscreen:wght@400;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="index.html"><img src="images/ico.png" alt="">MUNDOCRAFT</a>
+  <ul>
+    <li><a href="index.html#sobre">Sobre</a></li>
+    <li><a href="index.html#conectar">Como conectar</a></li>
+    <li><a href="index.html#galeria">Galeria</a></li>
+    <li><a href="index.html#estatisticas">Estatísticas</a></li>
+    <li id="authslot"></li>
+  </ul>
+</div></nav>
+<main class="page"><div class="wrap">
+<div class="auth">
+  <div class="panel">
+    <p class="eyebrow">ÁREA DO JOGADOR</p>
+    <h1 class="pix">Entrar</h1>
+    <p class="sub">Acesse seu perfil, suas guildas e seus eventos.</p>
+    <div id="msg"></div>
+    <form id="f" novalidate>
+      <div class="fld" id="fe"><label for="email">E-mail</label><input id="email" type="email" autocomplete="email"><small></small></div>
+      <div class="fld" id="fp"><label for="pw">Senha</label><input id="pw" type="password" autocomplete="current-password"><small></small></div>
+      <label class="chk"><input type="checkbox" id="show"> Mostrar senha</label>
+      <div class="acts"><button class="btn" type="submit">Entrar</button></div>
+    </form>
+    <p class="alt-link">Ainda não tem conta? <a href="cadastro.html">Cadastre-se</a></p>
+  </div>
+  <div class="panel prev">
+    <h2 class="pix" style="font-size:22px">Por que criar uma conta?</h2>
+    <p style="margin-top:12px">Monte seu perfil público, entre em guildas, acompanhe seus eventos e suas conquistas no servidor.</p>
+    <p>Este site é uma demonstração: os dados ficam salvos só no seu navegador.</p>
+  </div>
+</div>
+</div></main>
+<footer><div class="wrap"><span>Mundocraft · Minecraft vanilla 1.16.5</span><span>Dados de exemplo. Minecraft é marca da Mojang.</span></div></footer>
+<script src="site.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+if(MC.me())location.replace('perfil.html');
+const q=new URLSearchParams(location.search);
+if(q.get('cadastro'))$('msg').innerHTML='<div class="alert ok">Conta criada. Entre para continuar.</div>';
+if(q.get('sair'))$('msg').innerHTML='<div class="alert ok">Você saiu da conta.</div>';
+$('show').onchange=e=>$('pw').type=e.target.checked?'text':'password';
+function bad(id,t){const f=$(id);f.classList.toggle('err',!!t);f.querySelector('small').textContent=t||''}
+$('f').onsubmit=async e=>{e.preventDefault();
+  const em=$('email').value.trim(),pw=$('pw').value;let ok=true;
+  bad('fe',/^\S+@\S+\.\S+$/.test(em)?'':'Informe um e-mail válido.');
+  bad('fp',pw?'':'Informe a senha.');
+  if(!/^\S+@\S+\.\S+$/.test(em)||!pw)return;
+  const r=await MC.login(em,pw);
+  if(r.error){$('msg').innerHTML='<div class="alert">'+r.error+'</div>';return}
+  location.href='perfil.html';
+};
+</script>
+</body></html>
